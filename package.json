@@ -1,0 +1,40 @@
+{
+  "name": "mmm-outfitcoach",
+  "version": "0.2.0",
+  "description": "MagicMirror² module: a local AI stylist that looks at your outfit through the mirror's camera, compliments it and answers questions about it. Runs on your own machine with Ollama.",
+  "keywords": [
+    "magicmirror",
+    "magicmirror-module",
+    "ollama",
+    "llm",
+    "vision",
+    "outfit",
+    "voice",
+    "speech-recognition",
+    "whisper",
+    "camera",
+    "stylist",
+    "local-ai",
+    "privacy"
+  ],
+  "license": "MIT",
+  "type": "commonjs",
+  "main": "MMM-OutfitCoach.js",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.3.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/guffisk7/MMM-OutfitCoach.git"
+  },
+  "homepage": "https://github.com/guffisk7/MMM-OutfitCoach#readme",
+  "bugs": {
+    "url": "https://github.com/guffisk7/MMM-OutfitCoach/issues"
+  }
+}
