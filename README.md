@@ -18,6 +18,7 @@ A [MagicMirror²](https://github.com/MagicMirrorOrg/MagicMirror) module that act
 
 - [Requirements](#requirements)
 - [Installation](#installation)
+- [Update](#update)
 - [Configuration](#configuration)
 - [Choosing a model](#choosing-a-model)
 - [Using voice](#using-voice)
@@ -41,38 +42,48 @@ A Raspberry Pi is too slow to run a vision model. Run Ollama on a stronger compu
 
 ## Installation
 
-1. Install Ollama and download a vision model:
+1. Install [Ollama](https://ollama.com) and download a vision model (on the computer that will run the AI):
 
    ```bash
    ollama pull qwen2.5vl:7b
    ```
 
-2. Install the module:
+2. Install the module on the mirror:
 
    ```bash
    cd ~/MagicMirror/modules
    git clone https://github.com/guffisk7/MMM-OutfitCoach.git
    cd MMM-OutfitCoach
-   npm install
+   npm ci --omit=dev
    ```
 
-   `npm install` adds the speech package used for voice. Voice is optional. If you do not want it, set `voice: false` and skip `npm install`.
+   `npm ci` adds the speech package used for voice. Voice is optional. If you do not want it, set `voice: false` and skip `npm ci`.
 
-3. Add the module to `config/config.js`:
+3. Add the module to `config/config.js` (see [Configuration](#configuration)) and restart MagicMirror². The first start downloads the small speech model (about 40 MB) once. The AI model is loaded in the background, so the first answer is not slower than the next ones.
 
-   ```js
-   {
-     module: "MMM-OutfitCoach",
-     position: "middle_center",
-     config: {
-       model: "qwen2.5vl:7b"
-     }
-   }
-   ```
+## Update
 
-4. Restart MagicMirror². The first start downloads the small speech model (about 40 MB) once. The AI model is loaded in the background, so the first answer is not slower than the next ones.
+```bash
+cd ~/MagicMirror/modules/MMM-OutfitCoach
+git pull
+npm ci --omit=dev
+```
+
+Then restart MagicMirror². See the [changelog](CHANGELOG.md) for what changed.
 
 ## Configuration
+
+A minimal example for your `config/config.js`:
+
+```js
+{
+  module: "MMM-OutfitCoach",
+  position: "middle_center",
+  config: {
+    model: "qwen2.5vl:7b"
+  }
+},
+```
 
 ### Options for the display
 
@@ -215,6 +226,7 @@ The Electron window of MagicMirror hides the mouse cursor on purpose. To try the
 ```bash
 npm install
 npm test
+node --run lint
 ```
 
 The tests use a fake Ollama server and a fake speech model, so they need no GPU, no camera and no microphone.

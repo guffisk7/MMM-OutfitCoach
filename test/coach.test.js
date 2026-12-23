@@ -15,7 +15,7 @@ let handler;
 
 beforeEach(async () => {
 	requests = [];
-	handler = (req, res, body) => {
+	handler = (req, res) => {
 		res.end(JSON.stringify({ message: { role: "assistant", content: `**Nice** reply ${requests.length}` } }));
 	};
 	server = http.createServer((req, res) => {
